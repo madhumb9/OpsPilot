@@ -4,6 +4,11 @@ from fastapi import FastAPI
 
 from opspilot.database.repository import init_db
 from opspilot.api.routes import router
+from dotenv import load_dotenv
+load_dotenv()
+import os
+print("Agent ID:", os.getenv("LANGSMITH_AGENT_ID"))
+print("Environment:", os.getenv("LANGSMITH_AGENT_ENVIRONMENT"))
 
 
 @asynccontextmanager
